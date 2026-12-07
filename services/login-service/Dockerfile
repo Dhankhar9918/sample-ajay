@@ -1,14 +1,14 @@
 
-FROM nginx:alpine
+FROM python:3.11-slim
 
-# Remove default Nginx HTML files
-RUN rm -rf /usr/share/nginx/html/*
+WORKDIR /app
 
-# Copy application code
-COPY index.html /usr/share/nginx/html/index.html
+COPY requirements.txt .
 
-# Expose application port
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app.py .
+
 EXPOSE 5000
 
-# Start Nginx
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["python", "app.py"]
